@@ -73,8 +73,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=IBM+Plex+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Playfair+Display:wght@400;700&family=DM+Sans:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Outfit:wght@400;700&family=Anton&family=Bebas+Neue&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="sanko.css?v=13">
-  <script src="sanko.js?v=4" defer></script>
+  <link rel="stylesheet" href="sanko.css?v=14">
+  <script src="sanko.js?v=5" defer></script>
 
   <!-- Feeds -->
   {% for feed in feeds %}<link rel="alternate" type="{{ feed.mime }}" title="{{ feed.title }}" href="{{ feed.file }}">
@@ -83,7 +83,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=IBM+Plex+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Playfair+Display:wght@400;700&family=DM+Sans:wght@400;700&family=Fraunces:opsz,wght,9..144,400;9..144,700&family=Outfit:wght@400;700&family=Anton&family=Bebas+Neue&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="sanko.css?v=13">
+  <link rel="stylesheet" href="sanko.css?v=14">
 
   <!-- Per-repo filter rules (generated for repos that have articles) -->
   <style>
@@ -277,7 +277,7 @@
       <div class="proj-list">
 
               {% for project in projects %}
-        <div class="proj-row" data-tags="{{ project.tags | join: ' ' }}{% if project.repoTag %} {{ project.repoTag }}{% endif %}">
+        <div class="proj-row" id="proj-{{ project.repoTag }}" data-tags="{{ project.tags | join: ' ' }}{% if project.repoTag %} {{ project.repoTag }}{% endif %}">
           <a href="{{ project.url }}" class="proj-link-wrap" aria-label="Project: {{ project.name }}">
             <div class="proj-stack">
               <span class="proj-name">{{ project.name }}</span>
@@ -312,7 +312,7 @@
         <div class="year-group">
           <h2 class="year-label">{{ year_group.year }}</h2>
           {% for article in year_group.articles %}
-          <article class="article-row" data-tags="{{ article.tags | join: ' ' }}{% if article.repo %} {{ article.repo | slugify }}{% endif %}">
+          <article class="article-row" id="art-{{ article.slug }}" data-tags="{{ article.tags | join: ' ' }}{% if article.repo %} {{ article.repo | slugify }}{% endif %}">
             <div class="article-link-wrap">
             {% assign num = article.date | date: "%d" %}
             {% assign last_digits = num | modulo: 100 %}

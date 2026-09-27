@@ -32,7 +32,37 @@ const md = new MarkdownIt({
     })
     .use(emojiPlugin.full || emojiPlugin)
     .use(footnotePlugin)
-    .use(sidenotePlugin);
+    .use(sidenotePlugin)
+    .use(function (md) {
+        // Give every heading a stable, slugified id so shared scroll links
+        // can anchor to a section instead of a device-dependent pixel position.
+        let seen = {};
+        const originalRender = md.render.bind(md);
+        md.render = (src, env) => {
+            seen = {};
+            return originalRender(src, env);
+        };
+        md.core.ruler.push('heading_ids', (state) => {
+            for (let i = 0; i < state.tokens.length; i++) {
+                const token = state.tokens[i];
+                if (token.type !== 'heading_open' || token.level !== 0) continue;
+                const inline = state.tokens[i + 1];
+                const text = inline && inline.type === 'inline' ? inline.content : '';
+                let id = (text || '')
+                    .toLowerCase()
+                    .replace(/'/g, '')
+                    .replace(/[^\p{L}\p{N}]+/gu, '-')
+                    .replace(/^-+|-+$/g, '') || 'section';
+                if (seen[id]) {
+                    let n = 1;
+                    while (seen[id + '-' + n]) n++;
+                    id = id + '-' + n;
+                }
+                seen[id] = true;
+                token.attrSet('id', id);
+            }
+        });
+    });
 
 // Wrap pipe-generated <table> elements in the Tufte markup pattern
 // (.tufte-table-wrap > table.tufte-table) so the styles in sanko.css apply.

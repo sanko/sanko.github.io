@@ -206,14 +206,37 @@
       }
     }
 
-    // Restore a shared scroll position (?...#scroll=N). Retries a few times so
-    // layout settles after filters/fonts load before jumping to the position.
+    // Restore a shared scroll/anchored position (?...#scroll=48% or ?...#proj-name=48%).
+    // Anchors win when the target element exists; the trailing percentage is the
+    // fallback for when it doesn't (e.g. hidden by filters, or no element at all).
+    // Legacy pixel form (?...#scroll=1234) is still honored.
     function restoreScroll() {
-      const m = window.location.hash.match(/^#scroll=(\d+)/);
-      if (!m) return;
-      const target = parseInt(m[1], 10);
+      const h = window.location.hash;
+      const elMatch = h.match(/^#([\w.-]+)=(\d+(?:\.\d+)?)%$/);
+      const sMatch = h.match(/^#scroll=(\d+(?:\.\d+)?)%?$/);
+      if (!elMatch && !sMatch) return;
+      let targetEl = null;
+      let pct = null;
+      let legacyPx = null;
+      if (elMatch) {
+        // Element anchor, e.g. #proj-foo-pm=48%: jump to the element when it
+        // exists, otherwise fall back to the trapped percentage.
+        pct = parseFloat(elMatch[2]) / 100;
+        targetEl = document.getElementById(elMatch[1]) || null;
+      } else if (sMatch) {
+        pct = sMatch[1].indexOf('%') === -1 ? null : parseFloat(sMatch[1]) / 100;
+        if (pct === null) legacyPx = parseInt(sMatch[1], 10);
+      }
+      const max = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       const clamp = (y) => Math.min(y, Math.max(0, document.documentElement.scrollHeight - window.innerHeight));
-      const jump = () => window.scrollTo(0, clamp(target));
+      const jump = () => {
+        if (targetEl && targetEl.getClientRects().length && targetEl.getBoundingClientRect().height > 0) {
+          targetEl.scrollIntoView({ block: 'start' });
+          return;
+        }
+        const y = legacyPx !== null ? clamp(legacyPx) : Math.round((pct || 0) * max());
+        window.scrollTo(0, clamp(y));
+      };
       requestAnimationFrame(jump);
       window.addEventListener('load', jump);
       setTimeout(jump, 300);
@@ -429,6 +452,35 @@
 
       if (shareFiltersRow && !mainForm) shareFiltersRow.style.display = 'none';
 
+      // Percentage through the scrollable document (0–100), 1 decimal place.
+      function scrollPct() {
+        const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const y = window.scrollY || window.pageYOffset || 0;
+        if (max <= 0) return 0;
+        return Math.round((y / max) * 1000) / 10;
+      }
+
+      // Best anchor-worthy element at the top of the viewport: an article header
+      // on article pages, a project/article row on the homepage. Hidden rows
+      // (zero height) are skipped so we never link to something out of view.
+      function findAnchor() {
+        const onArticle = !!document.querySelector('.post-content');
+        const sel = onArticle
+          ? '.post-content h2, .post-content h3'
+          : '.article-row, .proj-row';
+        const targetLine = (document.querySelector('.swiss-nav') ?
+          document.querySelector('.swiss-nav').offsetHeight : 0) + 24;
+        let best = null;
+        let bestDist = Infinity;
+        document.querySelectorAll(sel).forEach(el => {
+          const r = el.getBoundingClientRect();
+          if (r.height < 4) return;
+          const dist = Math.abs(r.top - targetLine);
+          if (dist < bestDist) { bestDist = dist; best = el; }
+        });
+        return best;
+      }
+
       function composeShareUrl() {
         const params = new URLSearchParams();
         if (shareColorCb && shareColorCb.checked) {
@@ -448,8 +500,14 @@
         const qs = params.toString();
         let shareUrl = location.origin + location.pathname + (qs ? '?' + qs : '');
         if (shareScrollCb && shareScrollCb.checked) {
-          const scrollY = Math.round(window.scrollY || window.pageYOffset || 0);
-          shareUrl += '#scroll=' + scrollY;
+          const y = window.scrollY || window.pageYOffset || 0;
+          if (y >= 8) {
+            const pct = scrollPct();
+            const anchor = findAnchor();
+            shareUrl += (anchor && anchor.id)
+              ? '#' + anchor.id + '=' + pct + '%'
+              : '#scroll=' + pct + '%';
+          }
         }
         return shareUrl;
       }
@@ -590,7 +648,7 @@
         if (e.key === 'Escape' && !sharePanelEl.hidden) closeSharePanel();
       });
 
-      // While the dialog is open with scroll enabled, keep the #scroll value live
+      // While the dialog is open with scroll enabled, keep the position value live
       let scrollRAF = null;
       window.addEventListener('scroll', () => {
         if (sharePanelEl.hidden) return;
