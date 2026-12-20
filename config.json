@@ -37,7 +37,7 @@
       {
         "repo": "sanko/Xeno.pm",
         "name": "Xeno.pm",
-        "blurb": "A Modern C/C++ Package Manager for Perl.",
+        "blurb": "Xeno is a pure-Perl cross-ecosystem C/C++ package resolver, sandboxed builder, and XS/FFI metadata engine. Inspired by xrepo, it finds native libraries across xenofiles, your host OS, and 20+ providers, builds missing pieces in isolation, and hands back clean compiler flags, shared library paths, lockfiles, and reproducible build environments.",
         "tags": ["compilers", "runtimes", "perl", "packages"],
         "order": 3
       },
