@@ -33,6 +33,14 @@
         "tags": ["compilers", "codegen", "jit", "c"],
         "order": 2
       },
+      
+      {
+        "repo": "sanko/Xeno.pm",
+        "name": "Xeno.pm",
+        "blurb": "A Modern C/C++ Package Manager for Perl.",
+        "tags": ["compilers", "runtimes", "perl", "packages"],
+        "order": 3
+      },
       {
         "repo": "sanko/libui.pm",
         "name": "libui.pm",
@@ -138,7 +146,7 @@
       {
         "name": "projects",
         "owner": "sanko",
-        "repos": ["infix", "Affix.pm", "alien-libui", "mii", "libui.pm", "Bluesky.pm", "At.pm", "app-bsky", "net-bittorrent-protocol", "Alien-xmake", "net-bittorrent-future", "Fiction", "Cancer.pm", "Net-BitTorrent.pm", "Acme-Bitfield.pm", "net-bittorrent-protocol", "Acme-Selection-RarestFirst.pm", "Algorithm-Kademlia.pm", "Algorithm-RateLimiter-TokenBucket.pm", "Digest-Merkle-SHA256.pm", "Net-Multicast-PeerDiscovery.pm", "Net-uTP.pm", "Acme-Parataxis.pm"],
+        "repos": ["infix", "Affix.pm", "alien-libui", "mii", "libui.pm", "Bluesky.pm", "At.pm", "app-bsky", "net-bittorrent-protocol", "Alien-xmake", "net-bittorrent-future", "Fiction", "Cancer.pm", "Net-BitTorrent.pm", "Acme-Bitfield.pm", "net-bittorrent-protocol", "Acme-Selection-RarestFirst.pm", "Algorithm-Kademlia.pm", "Algorithm-RateLimiter-TokenBucket.pm", "Digest-Merkle-SHA256.pm", "Net-Multicast-PeerDiscovery.pm", "Net-uTP.pm", "Acme-Parataxis.pm", "Xeno.pm"],
         "issues": false,
         "releases": true
       },
@@ -162,7 +170,7 @@
     ],
     "groups": {
       "Infrastructure": ["sanko/dotfiles", "payment-gateway"],
-      "FFI": ["sanko/Affix.pm", "sanko/infix"],
+      "FFI": ["sanko/Affix.pm", "sanko/infix", "sanko/Xeno.pm"],
       "Affix.pm": ["sanko/Affix.pm"],
       "infix": ["sanko/infix"],
       "Net::BitTorrent": ["sanko/Net-BitTorrent.pm", "sanko/Acme-Bitfield.pm", "sanko/net-bittorrent-protocol", "sanko/Acme-Selection-RarestFirst.pm", "sanko/Algorithm-Kademlia.pm", "sanko/Algorithm-RateLimiter-TokenBucket.pm", "sanko/Digest-Merkle-SHA256.pm", "sanko/Net-Multicast-PeerDiscovery.pm", "sanko/Net-uTP.pm"],
