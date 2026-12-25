@@ -112,7 +112,7 @@
         "order": 12
       },
       {
-        "repo": "sanko/Acme-Parataxis.pm",
+        "repo": "sanko/Parataxis.pm",
         "name": "Parataxis.pm",
         "blurb": "Real, OS thread and fibers for Perl.",
         "tags": ["ffi", "c", "fibers", "coroutines", "threads", "affix"],
@@ -146,7 +146,7 @@
       {
         "name": "projects",
         "owner": "sanko",
-        "repos": ["infix", "Affix.pm", "alien-libui", "mii", "libui.pm", "Bluesky.pm", "At.pm", "app-bsky", "net-bittorrent-protocol", "Alien-xmake", "net-bittorrent-future", "Fiction", "Cancer.pm", "Net-BitTorrent.pm", "Acme-Bitfield.pm", "net-bittorrent-protocol", "Acme-Selection-RarestFirst.pm", "Algorithm-Kademlia.pm", "Algorithm-RateLimiter-TokenBucket.pm", "Digest-Merkle-SHA256.pm", "Net-Multicast-PeerDiscovery.pm", "Net-uTP.pm", "Acme-Parataxis.pm", "Xeno.pm"],
+        "repos": ["infix", "Affix.pm", "alien-libui", "mii", "libui.pm", "Bluesky.pm", "At.pm", "app-bsky", "net-bittorrent-protocol", "Alien-xmake", "net-bittorrent-future", "Fiction", "Cancer.pm", "Net-BitTorrent.pm", "Acme-Bitfield.pm", "net-bittorrent-protocol", "Acme-Selection-RarestFirst.pm", "Algorithm-Kademlia.pm", "Algorithm-RateLimiter-TokenBucket.pm", "Digest-Merkle-SHA256.pm", "Net-Multicast-PeerDiscovery.pm", "Net-uTP.pm", "Parataxis.pm", "Xeno.pm"],
         "issues": false,
         "releases": true
       },
