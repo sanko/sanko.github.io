@@ -36,7 +36,7 @@
       {
         "repo": "sanko/Parataxis.pm",
         "name": "Parataxis.pm",
-        "blurb": "Real, OS thread and fibers for Perl.",
+        "blurb": "Real OS threads and cooperative fibers for Perl.",
         "tags": ["ffi", "c", "fibers", "coroutines", "threads", "affix"],
         "order": 13
       },
