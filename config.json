@@ -32,7 +32,35 @@
         "blurb": "A modern, JIT-powered, and dependency-free Foreign Function Interface (FFI) library and type introspection engine for C. Dynamically call native functions and create secure callbacks using simple, human-readable signatures. Ideal for language bindings, plugins, and dynamic library interactions.",
         "tags": ["compilers", "codegen", "jit", "c"],
         "order": 2
-      },        
+      },
+      {
+        "repo": "sanko/Parataxis.pm",
+        "name": "Parataxis.pm",
+        "blurb": "Real, OS thread and fibers for Perl.",
+        "tags": ["ffi", "c", "fibers", "coroutines", "threads", "affix"],
+        "order": 13
+      },
+      {
+        "repo": "sanko/Net-BitTorrent.pm",
+        "name": "Net::BitTorrent",
+        "blurb": "A complete implementation of the BitTorrent peer wire protocol with extension support. Complete with BitTorrent v2 support!",
+        "tags": ["network", "encryption"],
+        "order": 7
+      },
+      {
+        "repo": "Perl-SDL3/SDL3.pm",
+        "name": "SDL3.pm",
+        "blurb": "Perl bindings for SDL3. Multimedia, input, and window management for games and applications.",
+        "tags": ["runtimes", "jit", "c", "ffi", "gamedev"],
+        "order": 9
+      },
+      {
+        "repo": "FakeGamerPerl/Raylib.pm",
+        "name": "Raylib.pm",
+        "blurb": "Perl wrapper for raylib, the simple and easy-to-use game library.",
+        "tags": ["compilers", "codegen", "jit", "c", "ffi", "gamedev", "runtimes"],
+        "order": 10
+      },
       {
         "repo": "sanko/Xeno.pm",
         "name": "Xeno.pm",
@@ -60,27 +88,6 @@
         "blurb": "Low-level AT Protocol primitives for Perl. Handles identity, repository, and label operations.",
         "tags": ["network", "social"],
         "order": 6
-      },
-      {
-        "repo": "sanko/Net-BitTorrent.pm",
-        "name": "Net::BitTorrent",
-        "blurb": "A complete implementation of the BitTorrent peer wire protocol with extension support. Complete with BitTorrent v2 support!",
-        "tags": ["network", "encryption"],
-        "order": 7
-      },
-      {
-        "repo": "Perl-SDL3/SDL3.pm",
-        "name": "SDL3.pm",
-        "blurb": "Perl bindings for SDL3. Multimedia, input, and window management for games and applications.",
-        "tags": ["runtimes", "jit", "c", "ffi", "gamedev"],
-        "order": 9
-      },
-      {
-        "repo": "FakeGamerPerl/Raylib.pm",
-        "name": "Raylib.pm",
-        "blurb": "Perl wrapper for raylib, the simple and easy-to-use game library.",
-        "tags": ["compilers", "codegen", "jit", "c", "ffi", "gamedev", "runtimes"],
-        "order": 10
       },
       {
         "repo": "sanko/Noise.pm",
@@ -116,13 +123,6 @@
         "blurb": "An Alien::Build / Alien::Base alienfile plugin that drives the xrepo package manager: installs packages from the xmake registry during the build and maps them onto cflags, libs, version, bin_dir, alt, ffi_name, and dynamic_libs runtime props.",
         "tags": ["ffi", "c", "xmake", "xrepo", "alien", "affix"],
         "order": 12
-      },
-      {
-        "repo": "sanko/Parataxis.pm",
-        "name": "Parataxis.pm",
-        "blurb": "Real, OS thread and fibers for Perl.",
-        "tags": ["ffi", "c", "fibers", "coroutines", "threads", "affix"],
-        "order": 13
       },
       {
         "repo": "sanko/Algorithm-RateLimiter-TokenBucket.pm",
