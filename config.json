@@ -32,8 +32,7 @@
         "blurb": "A modern, JIT-powered, and dependency-free Foreign Function Interface (FFI) library and type introspection engine for C. Dynamically call native functions and create secure callbacks using simple, human-readable signatures. Ideal for language bindings, plugins, and dynamic library interactions.",
         "tags": ["compilers", "codegen", "jit", "c"],
         "order": 2
-      },
-      
+      },        
       {
         "repo": "sanko/Xeno.pm",
         "name": "Xeno.pm",
@@ -73,8 +72,15 @@
         "repo": "Perl-SDL3/SDL3.pm",
         "name": "SDL3.pm",
         "blurb": "Perl bindings for SDL3. Multimedia, input, and window management for games and applications.",
-        "tags": ["runtimes"],
+        "tags": ["runtimes", "jit", "c", "ffi", "gamedev"],
         "order": 9
+      },
+      {
+        "repo": "FakeGamerPerl/Raylib.pm",
+        "name": "Raylib.pm",
+        "blurb": "Perl wrapper for raylib, the simple and easy-to-use game library.",
+        "tags": ["compilers", "codegen", "jit", "c", "ffi", "gamedev", "runtimes"],
+        "order": 10
       },
       {
         "repo": "sanko/Noise.pm",
