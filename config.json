@@ -48,7 +48,7 @@
         "order": 4
       },
       {
-        "repo": "Perl-SDL3/SDL3.pm",
+        "repo": "FakeGamerPerl/SDL3.pm",
         "name": "SDL3.pm",
         "blurb": "Perl bindings for SDL3. Multimedia, input, and window management for games and applications.",
         "tags": ["runtimes", "jit", "c", "ffi", "gamedev"],
