@@ -38,105 +38,105 @@
         "name": "Parataxis.pm",
         "blurb": "Real OS threads and cooperative fibers for Perl.",
         "tags": ["ffi", "c", "fibers", "coroutines", "threads", "affix"],
-        "order": 13
+        "order": 3
       },
       {
         "repo": "sanko/Net-BitTorrent.pm",
         "name": "Net::BitTorrent",
         "blurb": "A complete implementation of the BitTorrent peer wire protocol with extension support. Complete with BitTorrent v2 support!",
         "tags": ["network", "encryption"],
-        "order": 7
+        "order": 4
       },
       {
         "repo": "Perl-SDL3/SDL3.pm",
         "name": "SDL3.pm",
         "blurb": "Perl bindings for SDL3. Multimedia, input, and window management for games and applications.",
         "tags": ["runtimes", "jit", "c", "ffi", "gamedev"],
-        "order": 9
+        "order": 5
       },
       {
         "repo": "FakeGamerPerl/Raylib.pm",
         "name": "Raylib.pm",
         "blurb": "Perl wrapper for raylib, the simple and easy-to-use game library.",
         "tags": ["compilers", "codegen", "jit", "c", "ffi", "gamedev", "runtimes"],
-        "order": 10
+        "order": 6
       },
       {
         "repo": "sanko/Xeno.pm",
         "name": "Xeno.pm",
         "blurb": "Xeno is a pure-Perl cross-ecosystem C/C++ package resolver, sandboxed builder, and XS/FFI metadata engine. Inspired by xrepo, it finds native libraries across xenofiles, your host OS, and 20+ providers, builds missing pieces in isolation, and hands back clean compiler flags, shared library paths, lockfiles, and reproducible build environments.",
         "tags": ["compilers", "runtimes", "perl", "packages"],
-        "order": 3
+        "order": 7
       },
       {
         "repo": "sanko/libui.pm",
         "name": "libui.pm",
         "blurb": "Perl bindings for libui, providing a simple API for native desktop applications.",
         "tags": ["compilers", "runtimes"],
-        "order": 4
+        "order": 8
       },
       {
         "repo": "sanko/Bluesky.pm",
         "name": "Bluesky.pm",
         "blurb": "A Perl client library for the AT Protocol and Bluesky social network.",
         "tags": ["network", "social"],
-        "order": 5
+        "order": 9
       },
       {
         "repo": "sanko/At.pm",
         "name": "At.pm",
         "blurb": "Low-level AT Protocol primitives for Perl. Handles identity, repository, and label operations.",
         "tags": ["network", "social"],
-        "order": 6
+        "order": 10
       },
       {
         "repo": "sanko/Noise.pm",
         "name": "Noise.pm",
         "blurb": "Pure Perl implementation of the Noise Protocol Framework",
         "tags": ["network"],
-        "order": 9
+        "order": 11
       },
       {
         "repo": "sanko/Alien-Xmake",
         "name": "Alien::Xmake",
         "blurb": "Cross-platform build utility and package manager for Perl. Alien::Xmake supports project generation, management, and compilation in everything from Assembly to Zig. Alien::Xrepo supports user-built repos, Conan, Vcpkg, homebrew, pacman, Clib, dub, etc.",
         "tags": ["ffi", "c", "xmake", "codegen", "affix"],
-        "order": 10
+        "order": 12
       },
       {
         "repo": "sanko/Alien-Xrepo",
         "name": "Alien::Xrepo",
         "blurb": "Install shared libraries and third-party binaries (tools, interpreters) for FFI, XS, and build systems.",
         "tags": ["ffi", "c", "xmake", "xrepo", "affix"],
-        "order": 11
+        "order": 13
       },
       {
         "repo": "sanko/Alien-Xmake-Project",
         "name": "Alien::Xmake::Project",
         "blurb": "Compose and drive an xmake project from Perl with a fluent API",
         "tags": ["ffi", "c", "xmake"],
-        "order": 13
+        "order": 14
       },
       {
         "repo": "sanko/Alien-Build-Plugin-Build-Xrepo",
         "name": "Alien::Build::Plugin::Build::Xrepo",
         "blurb": "An Alien::Build / Alien::Base alienfile plugin that drives the xrepo package manager: installs packages from the xmake registry during the build and maps them onto cflags, libs, version, bin_dir, alt, ffi_name, and dynamic_libs runtime props.",
         "tags": ["ffi", "c", "xmake", "xrepo", "alien", "affix"],
-        "order": 12
+        "order": 15
       },
       {
         "repo": "sanko/Algorithm-RateLimiter-TokenBucket.pm",
         "name": "Algorithm::RateLimiter::TokenBucket",
         "blurb": "Loop-agnostic token bucket rate limiter.",
         "tags": ["networking", "rate-limiter"],
-        "order": 14
+        "order": 16
       },
       {
         "repo": "sanko/anyevent-handle-throttle",
         "name": "AnyEvent::Handle::Throttle",
         "blurb": "AnyEvent::Handle subclass with user-defined up/down bandwidth cap.",
         "tags": ["networking", "rate-limiter", "anyevent"],
-        "order": 15
+        "order": 17
       }
     ]
   },
