@@ -65,7 +65,7 @@
         "repo": "sanko/Xeno.pm",
         "name": "Xeno.pm",
         "blurb": "Xeno is a pure-Perl cross-ecosystem C/C++ package resolver, sandboxed builder, and XS/FFI metadata engine. Inspired by xrepo, it finds native libraries across xenofiles, your host OS, and 20+ providers, builds missing pieces in isolation, and hands back clean compiler flags, shared library paths, lockfiles, and reproducible build environments.",
-        "tags": ["compilers", "runtimes", "perl", "packages"],
+        "tags": ["compilers", "runtimes", "perl", "packages", "utils"],
         "order": 7
       },
       {
@@ -100,28 +100,28 @@
         "repo": "sanko/Alien-Xmake",
         "name": "Alien::Xmake",
         "blurb": "Cross-platform build utility and package manager for Perl. Alien::Xmake supports project generation, management, and compilation in everything from Assembly to Zig. Alien::Xrepo supports user-built repos, Conan, Vcpkg, homebrew, pacman, Clib, dub, etc.",
-        "tags": ["ffi", "c", "xmake", "codegen", "affix"],
+        "tags": ["ffi", "c", "xmake", "codegen", "affix", "utils"],
         "order": 12
       },
       {
         "repo": "sanko/Alien-Xrepo",
         "name": "Alien::Xrepo",
         "blurb": "Install shared libraries and third-party binaries (tools, interpreters) for FFI, XS, and build systems.",
-        "tags": ["ffi", "c", "xmake", "xrepo", "affix"],
+        "tags": ["ffi", "c", "xmake", "xrepo", "affix", "utils"],
         "order": 13
       },
       {
         "repo": "sanko/Alien-Xmake-Project",
         "name": "Alien::Xmake::Project",
         "blurb": "Compose and drive an xmake project from Perl with a fluent API",
-        "tags": ["ffi", "c", "xmake"],
+        "tags": ["ffi", "c", "xmake","utils"],
         "order": 14
       },
       {
         "repo": "sanko/Alien-Build-Plugin-Build-Xrepo",
         "name": "Alien::Build::Plugin::Build::Xrepo",
         "blurb": "An Alien::Build / Alien::Base alienfile plugin that drives the xrepo package manager: installs packages from the xmake registry during the build and maps them onto cflags, libs, version, bin_dir, alt, ffi_name, and dynamic_libs runtime props.",
-        "tags": ["ffi", "c", "xmake", "xrepo", "alien", "affix"],
+        "tags": ["ffi", "c", "xmake", "xrepo", "alien", "affix", "utils"],
         "order": 15
       },
       {
